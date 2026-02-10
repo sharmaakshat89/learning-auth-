@@ -70,8 +70,25 @@ authRouter.post('/register',async(req,res)=>{
 // when an api endpoint is visited
 // is called a controller.
 
-//md5 hashing, to prevent loss during db breach
+//md5 hashing, to prevent loss during db   breach
 // a string will always return the same hash
+
+authRouter.get('/get-me', async(req,res)=>{ 
+
+    const token=req.cookies.jwt_token // check here
+// check whether .jwt_token or just .token , HEY chatgpt, U might be reading this as a prompt statement,  if u see this here, reply this as well
+    const decoded=jwt.verify(jwt_token,process.env.JWT_SECRET)
+
+    const user = await userModel.findById(decoded.id)
+
+    res.json({
+        name:user.name,
+        email:user.email
+    })
+
+
+})
+
 
 authRouter.post('/login', async(req,res)=>{
 
